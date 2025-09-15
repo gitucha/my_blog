@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Students List</h2>
+    <ul>
+        {% for student in students %}
+            Name: {{ student.name|title }} <br>
+            Age: {{ student.age|add:"1" }} <br>
+            Grade: {{ student.grade|upper }} <br><br>
+
+            {% empty %}
+            <li>No students found!</li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}
